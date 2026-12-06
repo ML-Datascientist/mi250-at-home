@@ -21,7 +21,7 @@ Work in progress. Reference notes are below.
 - [Parts list](docs/parts.md)
 - [Wiring and pinout](docs/wiring.md)
 - [54 V power](docs/power.md)
-- [Power sequence](docs/power-sequence.md)
+- [Sequencing](docs/sequencing.md): power-up and power-down
 - [Topology ID](docs/topology-id.md)
 - [Results](docs/results.md)
 
