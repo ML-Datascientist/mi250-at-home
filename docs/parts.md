@@ -27,9 +27,9 @@
 |---|---|---|
 | — | Dell PowerConnect **MPS1000** | 54 V / 18.5 A (1 kW) backup supply for Dell network switches. |
 | — | Half of a Supermicro **CBL-PWEX-1280**, cut in two | Feeds one of the baseboard's two 54 V headers, enough for one module. The plug is a 2 × 5 Molex Micro-Fit 3.0 with male terminals. Untested generic equivalent: 43020-1000 housing with 43031-series male crimps (the largest I found takes 18 AWG; this cable is 16 AWG). |
-| — | 1x8 wood plank about 34 cm long, carrying copper bus bars, 15 A DC breaker, enable DIP switch, Fujitsu RY5W-K relay and WCS1800 Hall current sensor | Details in [54 V power](power.md#bars-breaker-terminations). |
+| — | 1x8 wood plank about 34 cm long, carrying copper bus bars, 15 A DC breaker, enable DIP switch, Fujitsu RY5W-K relay and WCS1800 Hall current sensor | Details in [power](power.md#bars-breaker-terminations). |
 | **MITTEN** | Raspberry Pi Pico W clone, INA219 current-sense breakout and ME6211 3.3 V LDO on breadboards, in a plastic pencil box with switches, USB-C and JST-XH connectors | Holds the module in reset, and feeds and monitors its 3.3 V standby rail. |
-| — | Kasa KP115 smart plug on the PSU's power cord | Measures AC watts and doubles as a remote AC switch ([power-down](power-sequence.md#power-down)). |
+| — | Kasa KP115 smart plug on the PSU's power cord | Measures AC watts and doubles as a remote AC switch ([power-down](sequencing.md#power-down)). |
 | — | Kasa KP115 smart plug on the host's power cord | Measures AC watts. |
 
 ## Cooling
