@@ -18,6 +18,7 @@ An OAM (OCP Accelerator Module) is a GPU on a mezzanine card instead of a PCIe c
 Work in progress. Reference notes are below.
 
 - [Parts list](docs/parts.md)
+- [Signal path](docs/signal-path.md): host card, MCIO cables, baseboard, module pins
 - [Power](docs/power.md)
 - [Sequencing](docs/sequencing.md): power-up and power-down
 - [Topology ID](docs/topology-id.md)

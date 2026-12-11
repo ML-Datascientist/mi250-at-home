@@ -51,7 +51,7 @@ fan unless noted.
 
 The controller ([MITTEN](mitten.md#the-33-v-feed)) makes the 3.3 V from USB 5 V with an LDO,
 and enables it only once 54 V is in range ([sequencing](sequencing.md), step 4). It's fed at the
-hot end of C53, at GPU0 ([baseboard](baseboard.md#whats-actually-wired-on-this-bench)).
+hot end of C53, at GPU0 ([signal path](signal-path.md#whats-actually-wired-on-this-bench)).
 
 ### Current at each stage
 
