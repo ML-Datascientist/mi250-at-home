@@ -22,4 +22,4 @@ One die (GCD-R) unless noted, mean of three.
 | LLM prompt processing, 8192 tokens (both dies) | llama-bench | 1804 tokens/s |
 | LLM generation, 256 tokens (both dies) | llama-bench | 36.0 tokens/s |
 
-LLM: Qwen3.8-Flash-Next (MoE), Unsloth UD-Q4_K_XL, 111 GB GGUF, llama.cpp b11699 (`7182ef7`) with local patches and a tuned rocBLAS kernel selection.
+LLM: Qwen3.8-Flash-Next (MoE), Unsloth UD-Q4_K_XL, 111 GB GGUF, MTP off, llama.cpp b11699 (`7182ef7`) with local patches and a tuned rocBLAS kernel selection.

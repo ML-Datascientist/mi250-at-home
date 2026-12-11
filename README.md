@@ -13,14 +13,13 @@ HBM2e. Nice. I bought two of the OAM modules on eBay and run one by itself as a 
 on a bare Supermicro baseboard with a rack-server host, a 54 V switch power supply and
 off-the-shelf MCIO cables. I used Claude, Kimi and DeepSeek a lot along the way.
 
-An OAM (OCP Accelerator Module) is a GPU on a mezzanine card instead of a PCIe card. Other
-terms are defined in [wiring](docs/wiring.md#terms-used-here).
+An OAM (OCP Accelerator Module) is a GPU on a mezzanine card instead of a PCIe card.
 
 Work in progress. Reference notes are below.
 
 - [Parts list](docs/parts.md)
-- [Wiring and pinout](docs/wiring.md)
-- [54 V power](docs/power.md)
+- [Signal path](docs/signal-path.md): host card, MCIO cables, baseboard, module pins
+- [Power](docs/power.md)
 - [Sequencing](docs/sequencing.md): power-up and power-down
 - [Topology ID](docs/topology-id.md)
 - [Results](docs/results.md)
@@ -33,7 +32,7 @@ As of November 2026:
 - **It does real work.** It serves an LLM and runs image generation day to day. Basic
   benchmark numbers are in [results](docs/results.md).
 - **No firmware is modified.** The hardware changes are in [topology ID](docs/topology-id.md) and
-  [wiring](docs/wiring.md#whats-actually-wired-on-this-bench).
+  [power](docs/power.md).
 
 Still open:
 
