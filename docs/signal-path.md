@@ -48,10 +48,6 @@ baseboard.
   holds the module ([below](#power-good-and-reset)).
 - The two cards sit in the host's two riser x16 slots, held at Gen 3 (8 GT/s)
   ([host setup](host.md#bios)).
-- **Both cards have to be in the same host.** The module takes one PCIe reference clock and
-  one PERST# for both dies. This board routes the clock from the `_R` connector and PERST#
-  from the `_P` connector ([notes 1 and 2](#sidebands-end-to-end)), so GCD-P's link runs on
-  the clock that arrives over HYDRA.
 
 ## The host card
 
@@ -78,9 +74,6 @@ don't line up.
   per cable. It can't feed two x8 links with their own clock and reset.
 - Positions 10 and 28 are grounds on short contacts, so a by-eye count of the long ground
   contacts seems to skip them.
-- **AC coupling:** the baseboard has a series capacitor on every host-transmit pair, at the
-  connector's B face (seen at GPU1_P). The module-transmit pairs have none on the board, so
-  those are on the module. The card and cable add none.
 
 ### Naming positions
 
@@ -145,9 +138,8 @@ Landings are at GPU0 unless noted; POLLUX covers GPU0_R's A-face pads.
    used. J1011-A12 is also a pad; not traced.
 4. **J1012-B29** carries the enable for the baseboard's PERST# and PWRBRK# buffers out to the
    card ([below](#power-good-and-reset)). A stock card's A29 has a 50 Ω shunt to ground on
-   this net. With one module the enable is low anyway. With four, a stock card would load
-   it: the enable is a 74LVC1G08 output, and 3.3 V into 50 Ω asks for about 66 mA, well
-   beyond what that part is specified to drive (my estimate, not tested).
+   this net. With one module the enable is low anyway; whether the shunt matters with four
+   modules hasn't been tested.
 5. **3.3 V:** band 2 on the A face of each `_R` connector is commoned and tied to that site's
    3.3 V (measured at J2012). Each site's `_R` connector carries only its own site's 3.3 V,
    measured at all four sites. The `_P` connector's band 2 is bare. Only one cable conductor,
@@ -192,8 +184,7 @@ its own site's 3.3 V, so nothing passes into a module that isn't powered.
   buffers share one enable, an AND of all four sites' MODULE_PWRGD, which also leaves the
   board at J1012-B29. This is traced on the board but has never been seen working, because
   that takes four modules. With one module the enable stays low, and a 100 kΩ pull-down
-  holds H1 in reset. PWRBRK# needs no drive: with its buffer disabled, J3 reads 3.2 V on the
-  seated module, which pulls it up itself.
+  holds H1 in reset.
 - **So reset is driven by hand, at test point TP1049.** That's the GPU0 PERST# buffer's
   output side. The disabled buffer is high-impedance, so the drive only fights the
   pull-down. Driving the buffer's input does nothing. The drive circuit:
