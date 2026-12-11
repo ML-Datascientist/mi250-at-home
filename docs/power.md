@@ -1,6 +1,6 @@
 # Power (54 V and 3.3 V)
 
-The MI250 runs from two inputs here: 54 V for its main power and a 3.3 V standby rail. This page
+The MI250 runs from two inputs here: 54 V for its main power and a 3.3 V rail (P3V3). This page
 covers what the spec asks of them, how this bench supplies each one, and what the module draws.
 The order they come up in is in [sequencing](sequencing.md).
 
@@ -47,7 +47,7 @@ fan unless noted.
 | Two-die GEMM, 450 W package cap | 498 W AC, with the fan |
 | Two-die GEMM, 500 W package cap | 526.5 W AC, held 10 min |
 
-## 3.3 V standby
+## 3.3 V
 
 The controller ([MITTEN](mitten.md#the-33-v-feed)) makes the 3.3 V from USB 5 V with an LDO,
 and enables it only once 54 V is in range ([sequencing](sequencing.md), step 4). It's fed at the

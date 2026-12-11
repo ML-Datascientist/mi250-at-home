@@ -119,7 +119,7 @@ Landings are at GPU0 unless noted; POLLUX covers GPU0_R's A-face pads.
 
 | Card position | M-XIO signal | Cable | Baseboard landing |
 |---|---|---|---|
-| M1-B8, M1-B9 | SMBus SCL, SDA | carried | J1012-A8/A9: the baseboard's FRU EEPROM, nothing on the module |
+| M1-B8, M1-B9 | SMBus SCL, SDA | carried | the baseboard's FRU EEPROM, nothing on the module; J1012-A8/A9 by the flip (pads under POLLUX, not probed) |
 | M1-A9 | `3p3AUX_MGMT` | carried | J1012-B9: reads megohms to ground; not traced |
 | M1-A11, M1-A12 | REFCLK± | carried | B11/B12 on both connectors, a DC-coupled pair (note 1) |
 | M1-B11 | PERST# | carried | J1011-A11 (note 2) |
@@ -213,7 +213,7 @@ board.
 
 | Signal | Connector | Map | Silk | Direction | Used for |
 |---|---|---|---|---|---|
-| P3V3 (3.3 V) | Conn0 | C1, C2 | J1, J2 | into module | Fed from outside ([power](power.md#33-v-standby)) |
+| P3V3 (3.3 V) | Conn0 | C1, C2 | J1, J2 | into module | Fed from outside ([power](power.md#33-v)) |
 | HOST_PWRGD | Conn0 | H1 | D1 | into module | Tells the module to start its regulators |
 | MODULE_PWRGD | Conn0 | H2 | D2 | out of module | The module's regulators are up |
 | PERST# | Conn0 | D1 | H1 | into module | PCIe reset ([sequencing](sequencing.md)) |
@@ -243,13 +243,14 @@ Sources: the OCP OAM pin map and pin list, rev 1.0, and the OAM Design Specifica
 | 5 | purple | TP1049 | module PERST# |
 | 6 | orange | C53, hot end | the 3.3 V feed |
 
-The header goes to the controller ([MITTEN](mitten.md)) over one straight-through cable.
+The header goes to the controller ([MITTEN](mitten.md)) over one straight-through cable. Pin 4
+also branches off at the header, through a short stub and a separate cable, to OOG's R17 pad.
 
-**The 3.3 V feed at C53**, U53's decoupling capacitor ([power](power.md#33-v-standby)).
+**The 3.3 V feed at C53**, U53's decoupling capacitor ([power](power.md#33-v)).
 The capacitor's hot end is continuous with U53's supply pin and with U5022's, and isn't
-connected to GPU1's matching capacitor. With it on, the 3.3 V can be read live at U5022's
-supply pin or the upstream pad of the resistor for the LED silked `gpu0` (the site's
-MODULE_PWRGD indicator).
+connected to the neighbouring site's buffer (U52) or the capacitor beside it. With it on, the
+3.3 V can be read live at U5022's supply pin or the upstream pad of the resistor for the LED
+silked `gpu0` (the site's MODULE_PWRGD indicator).
 
 **The topology strap** at R1050 and R1053: [topology ID](topology-id.md#as-built).
 
@@ -258,11 +259,13 @@ MODULE_PWRGD indicator).
 - ⚠ **Counting MCIO positions from the divider.** It's natural at the bench; on Port 1, "the
   *N*th from the divider" is position **38 − *N***. Counting the wrong way makes band-2
   contacts look like REFCLK.
-- ⚠ **Unplugging P2 to test the lanes tests the sidebands instead.** P2 carries reset, the
-  clock and the power-good source, so with it out the module loses those too, and the
-  result says nothing about the lanes.
+- ⚠ **Unplugging P2 to test the lanes tests the sidebands instead.** P2 carries all of a
+  cable's sidebands. On GPU0_R that includes the clock and the power-good source, so with
+  that P2 out the 3.3 V still comes up but the module never does, and the result says nothing
+  about the lanes.
 - ⚠ **Conn0 H1 looks disconnected when the 3.3 V is off.** With the buffer unpowered, H1
   reads as a lone 100 kΩ pull-down, as if PERST# went nowhere. It is connected, and only
   shows it when powered.
 - ⚠ **With the host on, the host card cabled to GPU0_R and the 3.3 V unfed, the module's
-  3.3 V reads about 1.3 V, not 0.** That's leakage from slot +3.3 V through R75, not a feed.
+  3.3 V read 1.31 V, not 0** (once, on the identical card, before the C53 feed). That's slot
+  +3.3 V bleeding through R75, with R4 and LED2 across it, not a feed.
